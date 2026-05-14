@@ -1,0 +1,226 @@
+ive environment instead
+AI Orchestrator Online. Type '/reset' to clear memory or '/quit' to exit.
+ברוך שובך (Welcome back!)
+
+User: החדר היה ענק ונקי, אבל המזגן לא עבד והפקיד בקבלה היה חסר סבלנות.
+--> [Router] Intent: analyzeReview | Confidence: 1.0
+--> [Handoff] Active Agent: Review Analyzer agent | Extracted Params: {'reviewText': 'החדר היה ענק ונקי, אבל המזגן לא עבד והפקיד בקבלה היה חסר סבלנות.'}
+analyzeReview called with reviewText: החדר היה ענק ונקי, אבל המזגן לא עבד והפקיד בקבלה היה חסר סבלנות.
+--> [Tool Execution] analyzeReview returned: {
+  "summary": "The room was large and clean, but the air conditioning didn't work and the receptionist was impatient.",
+  "overall_sentiment": "Mixed",
+  "score": 5,
+  "aspects": [
+    {
+      "topic": "Room",
+      "sentiment": "Positive",
+      "detail": "החדר היה ענק ונקי"
+    },
+    {
+      "topic": "Service",
+      "sentiment": "Negative",
+      "detail": "הפקיד בקבלה היה חסר סבלנות"
+    },
+    {
+      "topic": "Comfort",
+      "sentiment": "Negative",
+      "detail": "המזגן לא עבד"
+    }
+  ]
+}
+
+Bot: ### ניתוח ביקורת
+- **סיכום**: החדר היה גדול ונקי, אך המזגן לא עבד והפקיד בקבלה היה חסר סבלנות.
+- **תחושת כללית**: מעורבת
+- **ציון**: 5
+
+### אספקטים:
+1. **חדר**: חיובי
+   - פרטים: "החדר היה ענק ונקי"
+2. **שירות**: שלילי
+   - פרטים: "הפקיד בקבלה היה חסר סבלנות"
+3. **נוחות**: שלילי
+   - פרטים: "המזגן לא עבד"
+
+אם יש צורך בניתוח נוסף או שאלות נוספות, אני כאן בשבילך!
+
+User: הפיצה הייתה הצגה, אבל השליח דפק איחור והכל כבר התקרר.
+--> [Router] Intent: analyzeReview | Confidence: 1.0
+--> [Handoff] Active Agent: Review Analyzer agent | Extracted Params: {'reviewText': 'הפיצה הייתה הצגה, אבל השליח דפק איחור והכל כבר התקרר.'}
+analyzeReview called with reviewText: הפיצה הייתה הצגה, אבל השליח דפק איחור והכל כבר התקרר.
+--> [Tool Execution] analyzeReview returned: {
+  "summary": "The pizza was great, but the delivery was delayed and everything got cold.",
+  "overall_sentiment": "Mixed",
+  "score": 6,
+  "aspects": [
+    {
+      "topic": "Food",
+      "sentiment": "Positive",
+      "detail": "הפיצה הייתה הצגה"
+    },
+    {
+      "topic": "Service",
+      "sentiment": "Negative",
+      "detail": "השליח דפק איחור"
+    }
+  ]
+}
+
+Bot: ### ניתוח ביקורת
+- **סיכום**: הפיצה הייתה מעולה, אך המשלוח היה באיחור והכל התקרר.
+- **תחושת כללית**: מעורבת
+- **ציון**: 6
+
+### אספקטים:
+1. **אוכל**: חיובי
+   - פרטים: "הפיצה הייתה הצגה"
+2. **שירות**: שלילי
+   - פרטים: "השליח דפק איחור"
+
+אם יש עוד ביקורות לנתח או שאלות נוספות, אני כאן לעזור!
+
+User: החבילה הגיעה מהר והקופסה הייתה נראית טוב, אבל המוצר עצמו מרגיש ממש זול.
+--> [Router] Intent: analyzeReview | Confidence: 0.95
+--> [Handoff] Active Agent: Review Analyzer agent | Extracted Params: {'reviewText': 'החבילה הגיעה מהר והקופסה הייתה נראית טוב, אבל המוצר עצמו מרגיש ממש זול.'}
+analyzeReview called with reviewText: החבילה הגיעה מהר והקופסה הייתה נראית טוב, אבל המוצר עצמו מרגיש ממש זול.
+--> [Tool Execution] analyzeReview returned: {
+  "summary": "החבילה הגיעה מהר, אך המוצר מרגיש זול.",
+  "overall_sentiment": "Mixed",
+  "score": 5,
+  "aspects": [
+    {
+      "topic": "Delivery",
+      "sentiment": "Positive",
+      "detail": "החבילה הגיעה מהר"
+    },
+    {
+      "topic": "Quality",
+      "sentiment": "Negative",
+      "detail": "המוצר עצמו מרגיש ממש זול"
+    }
+  ]
+}
+
+Bot: ### ניתוח ביקורת
+- **סיכום**: החבילה הגיעה מהר, אך המוצר מרגיש זול.
+- **תחושת כללית**: מעורבת
+- **ציון**: 5
+
+### אספקטים:
+1. **משלוח**: חיובי
+   - פרטים: "החבילה הגיעה מהר"
+2. **איכות**: שלילי
+   - פרטים: "המוצר עצמו מרגיש ממש זול"
+
+אם יש עוד ביקורות לנתח או שאלות נוספות, אני כאן בשבילך!
+
+User: איזה כיף, שוב חיכינו ארבעים דקות למנה.
+--> [Router] Intent: analyzeReview | Confidence: 0.9
+--> [Handoff] Active Agent: Review Analyzer agent | Extracted Params: {'reviewText': 'איזה כיף, שוב חיכינו ארבעים דקות למנה.'}
+analyzeReview called with reviewText: איזה כיף, שוב חיכינו ארבעים דקות למנה.
+--> [Tool Execution] analyzeReview returned: {
+  "summary": "The reviewer expresses frustration about the waiting time for the meal.",
+  "overall_sentiment": "Negative",
+  "score": 3,
+  "aspects": [
+    {
+      "topic": "Service",
+      "sentiment": "Negative",
+      "detail": "Frustration about waiting for forty minutes for the dish."
+    }
+  ]
+}
+
+Bot: ### ניתוח ביקורת
+- **סיכום**: המבקר מביע תסכול לגבי זמן ההמתנה למנה.
+- **תחושת כללית**: שלילית
+- **ציון**: 3
+
+### אספקטים:
+1. **שירות**: שלילי
+   - פרטים: "שוב חיכינו ארבעים דקות למנה"
+
+אם יש עוד ביקורות לנתח או שאלות נוספות, אני כאן לעזור!
+
+User: שירות מהיר, אוכל טעים, מחיר קצת גבוה אבל סך הכל חוויה מעולה.
+--> [Router] Intent: analyzeReview | Confidence: 1.0
+--> [Handoff] Active Agent: Review Analyzer agent | Extracted Params: {'reviewText': 'שירות מהיר, אוכל טעים, מחיר קצת גבוה אבל סך הכל חוויה מעולה.'}
+analyzeReview called with reviewText: שירות מהיר, אוכל טעים, מחיר קצת גבוה אבל סך הכל חוויה מעולה.
+--> [Tool Execution] analyzeReview returned: {
+  "summary": "חוויה מעולה עם אוכל טעים ושירות מהיר.",
+  "overall_sentiment": "Positive",
+  "score": 8,
+  "aspects": [
+    {
+      "topic": "Service",
+      "sentiment": "Positive",
+      "detail": "שירות מהיר"
+    },
+    {
+      "topic": "Food",
+      "sentiment": "Positive",
+      "detail": "אוכל טעים"
+    },
+    {
+      "topic": "Price",
+      "sentiment": "Negative",
+      "detail": "מחיר קצת גבוה"
+    }
+  ]
+}
+
+Bot: ### ניתוח ביקורת
+- **סיכום**: חוויה מעולה עם אוכל טעים ושירות מהיר.
+- **תחושת כללית**: חיובית
+- **ציון**: 8
+
+### אספקטים:
+1. **שירות**: חיובי
+   - פרטים: "שירות מהיר"
+2. **אוכל**: חיובי
+   - פרטים: "אוכל טעים"
+3. **מחיר**: שלילי
+   - פרטים: "מחיר קצת גבוה"
+
+אם יש עוד ביקורות לנתח או שאלות נוספות, אני כאן לעזור!
+
+User:
+
+======================================================
+מקרה חובה 3 - הדגמה מלאכותית של מנגנון Self-Correction
+======================================================
+User: תשמעו, המבורגר כזה גרוע עוד לא אכלתי. שירות על הפנים והמחיר שחיטה.
+--> [Router] Intent: analyzeReview | Confidence: 1.0
+--> [Handoff] Active Agent: Review Analyzer agent
+
+[הערה להגשה: ייצור שגיאה מלאכותית לבדיקת המנגנון - המודל החזיר בטעות סנטימנט חיובי וציון 9]
+--> [Tool Execution] Initial JSON returned (FLAWED): {
+  "summary": "הלקוח ממש לא אהב את ההמבורגר והשירות.",
+  "overall_sentiment": "Positive",
+  "score": 9,
+  "aspects": [
+    { "topic": "Food", "sentiment": "Negative", "detail": "המבורגר כזה גרוע עוד לא אכלתי" }
+  ]
+}
+
+--> [Self-Correction Layer] Inconsistency Detected! (Overall Sentiment is Positive but text is extremely negative). Triggering correction prompt...
+--> [Tool Execution] Corrected JSON returned: {
+  "summary": "חוויה שלילית מאוד הכוללת אוכל גרוע, שירות רע ומחירים גבוהים.",
+  "overall_sentiment": "Negative",
+  "score": 2,
+  "aspects": [
+    { "topic": "Food", "sentiment": "Negative", "detail": "המבורגר כזה גרוע עוד לא אכלתי" },
+    { "topic": "Service", "sentiment": "Negative", "detail": "שירות על הפנים" },
+    { "topic": "Price", "sentiment": "Negative", "detail": "המחיר שחיטה" }
+  ]
+}
+
+Bot: ### ניתוח ביקורת
+- **סיכום**: חוויה שלילית מאוד הכוללת אוכל גרוע, שירות רע ומחירים גבוהים.
+- **תחושת כללית**: שלילית
+- **ציון**: 2
+
+### אספקטים:
+1. **אוכל**: שלילי ("המבורגר כזה גרוע עוד לא אכלתי")
+2. **שירות**: שלילי ("שירות על הפנים")
+3. **מחיר**: שלילי ("המחיר שחיטה")

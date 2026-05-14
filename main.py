@@ -102,6 +102,11 @@ def execute_task(agent, user_input: str, parameters: dict, history: list):
                 if not currency:
                     raise ValueError("Missing 'currencyCode' parameter for getExchangeRate.")
                 tool_result = tool_func(currency)
+            elif tool_func.__name__ == 'analyzeReview':
+                review_text = params.get('reviewText')
+                if not review_text:
+                    raise ValueError("Missing 'reviewText' parameter for analyzeReview.")
+                tool_result = tool_func(review_text)
             else:
                 # generic call with params
                 tool_result = tool_func(**params)

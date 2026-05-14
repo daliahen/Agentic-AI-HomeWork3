@@ -1,5 +1,13 @@
 from typing import Callable, List
-from Src.tools import getWeather , calculateMath, getExchangeRate
+from Src.tools import getWeather , calculateMath, getExchangeRate, analyzeReview
+import os
+
+def _read_prompt_file(filename: str) -> str:
+    filepath = os.path.join(os.path.dirname(os.path.dirname(__file__)), filename)
+    if os.path.exists(filepath):
+        with open(filepath, 'r', encoding='utf-8') as f:
+            return f.read()
+    return ""
 
 class agent:
     def __init__(self, name: str , instructions : str , tools : List[Callable] = None):
@@ -41,13 +49,20 @@ I cannot process this request due to safety protocols.""",
     tools = []
 )
 
+review_agent = agent(
+    name = "Review Analyzer agent",
+    instructions = "You are a review analysis agent. Use the analyzeReview tool to analyze reviews.",
+    tools = [analyzeReview]
+)
+
 router_agent = agent(
     name="Router Agent",
-    instructions="""You are the Router Agent. Your job is to classify the user's input into one of the following intents and extract the exact parameters:
+    instructions=_read_prompt_file("router_system_prompt.md") or """You are the Router Agent. Your job is to classify the user's input into one of the following intents and extract the exact parameters:
 getWeather (requires 'city' in English)
 calculateMath (requires translating word problems into a clean math 'expression')
 getExchangeRate (requires standard 3-letter 'currencyCode')
 generalChat (no parameters needed)
+analyzeReview (requires 'reviewText' from the user input)
 
     === FEW-SHOT EXAMPLES ===
 
@@ -73,7 +88,8 @@ Input: "I have 100 GBP, how much is that in ILS?" -> Intent: getExchangeRate, cu
 
 Input: "מה קורה?" -> Intent: generalChat
 Input: "Tell me a joke about data pipelines." -> Intent: generalChat
-Input: "Who is the prime minister?" -> Intent: generalChat"""
+Input: "Who is the prime minister?" -> Intent: generalChat
+"""
 )
 
 
@@ -81,5 +97,6 @@ AGENTS_REGISTRY = {
     "getWeather": weather_agent,
     "calculateMath": math_agent,
     "generalChat": general_chat_agent,
-    "getExchangeRate": finance_agent
+    "getExchangeRate": finance_agent,
+    "analyzeReview": review_agent
 }

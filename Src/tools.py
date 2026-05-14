@@ -5,10 +5,22 @@ import re
 # from config import OPENWEATHER_API_KEY, EXCHANGE_RATE_API_KEY
 from dotenv import load_dotenv
 import os
+from openai import OpenAI
+from pydantic import ValidationError
+from Src.models import ReviewAnalysis
 
 load_dotenv()
 OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 EXCHANGE_RATE_API_KEY = os.getenv("EXCHANGE_RATE_API_KEY")
+
+client = OpenAI()
+
+def _read_prompt_file(filename: str) -> str:
+    filepath = os.path.join(os.path.dirname(os.path.dirname(__file__)), filename)
+    if os.path.exists(filepath):
+        with open(filepath, 'r', encoding='utf-8') as f:
+            return f.read()
+    return ""
 
 
 def _sanitize_city_raw(city: str) -> str:
@@ -110,3 +122,48 @@ def getExchangeRate(currencyCode: str) -> str:
             return f"Could not fetch exchange rate. HTTP Status: {response.status_code}"
     except Exception as e:
         return f"Error fetching exchange rate: {e}"
+
+
+def analyzeReview(reviewText: str) -> str:
+    print(f"analyzeReview called with reviewText: {reviewText}")
+    system_prompt = _read_prompt_file("REVIEW_ANALYZER_PROMPT.md")
+    correction_prompt = _read_prompt_file("Self-Correction-prompt.md")
+    
+    try:
+        response = client.beta.chat.completions.parse(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": reviewText}
+            ],
+            response_format=ReviewAnalysis,
+        )
+        parsed_analysis = response.choices[0].message.parsed
+        
+        # Validation: Check for logical inconsistency
+        is_inconsistent = False
+        if parsed_analysis.overall_sentiment == "Negative" and parsed_analysis.score >= 7:
+            is_inconsistent = True
+        elif parsed_analysis.overall_sentiment == "Positive" and parsed_analysis.score <= 4:
+            is_inconsistent = True
+            
+        if is_inconsistent:
+            print("Logical inconsistency detected. Triggering self-correction...")
+            flawed_json = parsed_analysis.model_dump_json(indent=2)
+            correction_content = correction_prompt.replace("{user_review}", reviewText).replace("{flawed_json}", flawed_json)
+            
+            correction_response = client.beta.chat.completions.parse(
+                model="gpt-4o-mini",
+                messages=[
+                    {"role": "user", "content": correction_content}
+                ],
+                response_format=ReviewAnalysis,
+            )
+            parsed_analysis = correction_response.choices[0].message.parsed
+            
+        return parsed_analysis.model_dump_json(indent=2)
+        
+    except ValidationError as e:
+        return f"Error analyzing review: {e}"
+    except Exception as e:
+        return f"Unexpected error: {e}"
